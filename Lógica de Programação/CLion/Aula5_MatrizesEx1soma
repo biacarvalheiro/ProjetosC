@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main(void){
+    int A[3][3], B[3][3], S[3][3];
+    int i, j;
+    
+    for(i=0; i<3; i++){
+        for(j=0; j<3; j++){
+            printf("Preencha sua matriz A: \n");
+            scanf("%d", &A[i][j]);
+            
+        }
+    } 
+    for(i=0; i<3; i++){
+        for(j=0; j<3; j++){
+            printf("Preencha sua matriz B: \n");
+            scanf("%d", &B[i][j]);
+            
+        }
+    }
+    printf("A sua matriz soma: \n");
+    for(i=0; i<3; i++){
+        for(j=0; j<3; j++){
+            S[i][j]= A[i][j]+B[i][j];
+            printf("[%d]", S[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+} 

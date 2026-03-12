@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nome[50];
+    int idade;
+    float altura;
+
+    char buffer[200];   // string formatada
+    char nomeExtraido[50];
+    int idadeExtraida;
+    float alturaExtraida;
+
+    // Leitura dos dados
+    printf("Digite seu nome: ");
+    scanf("%s", nome);   // lê até espaço; se quiser nome completo use fgets
+    //Se você colocasse &nome, estaria passando o endereço de um ponteiro, o que não bate com o que %s espera.
+
+    printf("Digite sua idade: ");
+    scanf("%d", &idade);
+
+    printf("Digite sua altura: ");
+    scanf("%f", &altura);
+
+    // Formata em uma única string
+    sprintf(buffer, "Nome: %s, Idade: %d, Altura: %.2f", nome, idade, altura);
+
+    printf("\nString formatada:\n%s\n", buffer);
+
+    // Extrai os dados da string formatada
+    sscanf(buffer, "Nome: %s, Idade: %d, Altura: %f", nomeExtraido, &idadeExtraida, &alturaExtraida);
+    //omeExtraido → já é ponteiro (não precisa de &)
+    //&idadeExtraida → precisa do & porque é um int
+    //&alturaExtraida → precisa do & porque é um float
+
+    // Imprime separadamente
+    printf("\nDados extraídos:\n");
+    printf("Nome: %s\n", nomeExtraido);
+    printf("Idade: %d\n", idadeExtraida);
+    printf("Altura: %.2f\n", alturaExtraida);
+
+    return 0;
+}

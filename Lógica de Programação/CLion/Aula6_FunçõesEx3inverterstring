@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <string.h>
+
+void inverterString(char str[]) {
+    int i, j, len;
+    char temp;
+
+    len = strlen(str);
+
+    // troca os caracteres usando apenas índices
+    for (i = 0, j = len - 1; i < j; i++, j--) {
+        temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+    }
+}
+
+int main() {
+    char texto[100];
+
+    printf("Digite uma string: ");
+    scanf("%s", texto); // lê até espaço; se quiser frase use fgets
+
+    inverterString(texto);
+
+    printf("String invertida: %s\n", texto);
+
+    return 0;
+}

@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <stdlib.h>  
+
+int main(void) {
+    char strInt[100], strFloat[100];
+    int numInt;
+    float numFloat, soma;
+
+    printf("Digite um numero inteiro (em string): ");
+    scanf("%s", strInt);
+
+    printf("Digite um numero de ponto flutuante (em string): ");
+    scanf("%s", strFloat);
+
+    numInt = atoi(strInt);     
+    numFloat = atof(strFloat); 
+
+    soma = numInt + numFloat;
+
+    printf("Soma = %d + %.2f = %.2f\n", numInt, numFloat, soma);
+
+    return 0;
+}

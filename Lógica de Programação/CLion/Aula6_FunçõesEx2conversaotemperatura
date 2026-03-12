@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+// Celsius para Fahrenheit
+double celsiusParaFahrenheit(double c) {
+    return (c * 9.0 / 5.0) + 32.0;
+}
+
+// Fahrenheit para Celsius
+double fahrenheitParaCelsius(double f) {
+    return (f - 32.0) * 5.0 / 9.0;
+}
+
+int main() {
+    double c, f;
+
+    printf("Digite a temperatura em Celsius: ");
+    scanf("%lf", &c);
+    printf("%.2f Celsius = %.2f Fahrenheit\n", c, celsiusParaFahrenheit(c));
+
+    printf("Digite a temperatura em Fahrenheit: ");
+    scanf("%lf", &f);
+    printf("%.2f Fahrenheit = %.2f Celsius\n", f, fahrenheitParaCelsius(f));
+
+    return 0;
+}

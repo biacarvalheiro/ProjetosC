@@ -1,0 +1,47 @@
+#include <stdio.h>
+
+// Função para calcular o IMC
+float calcImc(float peso, float altura) {
+    return peso / (altura * altura);
+}
+
+// Função para ler os dados de uma pessoa
+void lerDados(float *peso, float *altura, int indice) {
+    printf("\nPessoa %d:\n", indice + 1);
+    printf("Digite o peso (kg): ");
+    scanf("%f", peso); 
+    //não usamos & pq peso e altura são ponteiros, ou seja, eles já são os endereços
+    //das variáveis originais, se usasse passaria o endereço do ponteiro em si, dando errado
+    printf("Digite a altura (m): ");
+    scanf("%f", altura);
+}
+
+// Função para imprimir o resultado
+void imprimirResultado(float imc) {
+    printf("IMC = %.2f\n", imc);
+
+    if (imc < 18.5)
+        printf("Classificação: Abaixo do peso\n");
+    else if (imc < 25)
+        printf("Classificação: Peso normal\n");
+    else if (imc < 30)
+        printf("Classificação: Sobrepeso\n");
+    else
+        printf("Classificação: Obesidade\n");
+}
+
+int main() {
+    int n;
+    printf("Quantas pessoas deseja calcular o IMC? ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        float peso, altura, imc;
+
+        lerDados(&peso, &altura, i);
+        imc = calcImc(peso, altura);
+        imprimirResultado(imc);
+    }
+
+    return 0;
+}

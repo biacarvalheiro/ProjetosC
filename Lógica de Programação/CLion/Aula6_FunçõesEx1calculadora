@@ -1,0 +1,111 @@
+#include <stdio.h>
+
+double calcSoma(double x, double y) {
+    return x + y;
+}
+
+double calcSub(double x, double y) {
+    return x - y;
+}
+
+double calcMulti(double x, double y) {
+    return x * y;
+}
+
+double calcDivi(double x, double y) {
+    if (y == 0) {
+        printf("Erro: divisao por zero!\n");
+        return 0; 
+    }
+    return x / y;
+}
+
+int main() {
+    int op;
+    double x, y, resultado;
+
+    printf("Escolha uma operacao:\n");
+    printf("1. Soma\n2. Subtracao\n3. Multiplicacao\n4. Divisao\n");
+    scanf("%d", &op);
+
+    printf("Insira dois numeros:\n");
+    scanf("%lf %lf", &x, &y);
+
+    switch (op) {
+        case 1:
+            resultado = calcSoma(x, y);
+            printf("Soma = %.2f\n", resultado);
+            break;
+        case 2:
+            resultado = calcSub(x, y);
+            printf("Subtracao = %.2f\n", resultado);
+            break;
+        case 3:
+            resultado = calcMulti(x, y);
+            printf("Multiplicacao = %.2f\n", resultado);
+            break;
+        case 4:
+            resultado = calcDivi(x, y);
+            printf("Divisao = %.2f\n", resultado);
+            break;
+        default:
+            printf("Opcao invalida!\n");
+    }
+
+    return 0;
+}
+
+
+/*#include<stdio.h>
+
+double calcSoma(double x, double y){
+    double soma = x + y;
+    return soma;
+}
+
+double calcSub(double x, double y){
+    double sub = x - y;
+    return sub;
+}
+
+double calcMulti(double x, double y){
+    double multi = x * y;
+    return multi;
+}
+
+double calcDivi(double x, double y){
+    double divi = x / y;
+    return divi;
+}
+
+int main(){
+    int num;
+    double x, y;
+    printf("Escolha uma operacao: \n 1.Soma 2.Subtracao 3.Multiplicacao 4.Divisao\n");
+    scanf("%d", &num);
+    
+    if(num==1){
+        printf("Insira dois numeros: \n");
+        scanf("%lf %lf", &x, &y);
+        double resultado = calcSoma(x, y);
+        printf("Soma = %.2f\n", resultado);
+    } else if(num==2){
+        printf("Insira dois numeros: \n");
+        scanf("%lf %lf", &x, &y);
+        double resultado = calcSub(x, y);
+        printf("Soma = %.2f\n", resultado);
+    } else if(num==3){
+        printf("Insira dois numeros: \n");
+        scanf("%lf %lf", &x, &y);
+        double resultado = calcMulti(x, y);
+        printf("Soma = %.2f\n", resultado);
+    } else if(num==4){
+        printf("Insira dois numeros: \n");
+        scanf("%lf %lf", &x, &y);
+        double resultado = calcDivi(x, y);
+        printf("Soma = %.2f\n", resultado);
+    } else {
+        printf("Opcao invalida! \n");
+    }
+    
+}*/

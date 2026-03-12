@@ -1,0 +1,44 @@
+//função que retorne maior e menor numero em um vetor 
+
+#include <stdio.h>
+
+// Função que encontra maior e menor em um vetor
+void encontrarValor(int vetor[], int n, int *maior, int *menor) {
+    *maior = vetor[0];
+    *menor = vetor[0];
+    
+    for (int i = 1; i < n; i++) {
+        if (vetor[i] > *maior) {
+            *maior = vetor[i];
+        }
+        if (vetor[i] < *menor) {
+            *menor = vetor[i];
+        }
+    }
+}
+
+int main() {
+    int n;
+    int maior, menor;
+    
+    printf("Digite quantos numeros vc quer para o seu vetor:\n");
+    scanf("%d", &n);
+    
+    int vetor[n];
+    
+    printf("Digite os numeros inteiros positivos do seu vetor:\n");
+    for (int i = 0; i < n; i++) {
+        printf("Numero %d: ", i+1);
+        scanf("%d", &vetor[i]);
+    }
+    
+    // Chama a função passando endereço de maior e menor
+    encontrarValor(vetor, n, &maior, &menor);
+    /*Passamos os endereços para que a função possa modificar as variáveis originais do main. É como dar à função a 
+    chave da gaveta onde os valores estão guardados, em vez de entregar apenas uma cópia do papel que estava dentro dela.*/
+    
+    printf("\nMaior numero: %d\n", maior);
+    printf("Menor numero: %d\n", menor);
+    
+    return 0;
+}

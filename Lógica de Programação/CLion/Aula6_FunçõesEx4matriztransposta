@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+void transporMatriz(int M[3][3]) {
+    int i, j, temp;
+    for (i = 0; i < 3; i++) {
+        for (j = i + 1; j < 3; j++) {
+            temp = M[i][j];
+            M[i][j] = M[j][i];
+            M[j][i] = temp;
+        }
+    }
+}
+
+int main() {
+    int M[3][3];
+    int i, j;
+
+    // Preenchimento
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("Insira o elemento [%d][%d]: ", i, j);
+            scanf("%d", &M[i][j]);
+        }
+    }
+
+    // Impressão original
+    printf("Matriz original:\n");
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", M[i][j]);
+        }
+        printf("\n");
+    }
+
+    // Transposição
+    transporMatriz(M);
+
+    // Impressão transposta
+    printf("Matriz transposta:\n");
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            printf("%d\t", M[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
